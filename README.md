@@ -114,4 +114,4 @@ Financial Analysis.pbip  Power BI project (report + semantic model)
 
 ---
 
-**Matheus Andrade Ribeiro** · PMP · MBA (Duke) · [GitHub](https://github.com/matheusaribeiro) · LinkedIn (link coming soon)
+**Matheus Andrade Ribeiro** · Project Management Professional (PMP) · MBA (Duke University)

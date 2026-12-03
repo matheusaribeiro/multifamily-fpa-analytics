@@ -123,7 +123,7 @@
       "ordinal": 1,
       "scrollPosition": {
         "x": 0,
-        "y": 0
+        "y": 54.30212102663279
       },
       "nodes": [
         {
@@ -211,7 +211,7 @@
         }
       ],
       "name": "Actuals",
-      "zoomValue": 60,
+      "zoomValue": 70,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,
@@ -302,6 +302,6 @@
       "tablesLocked": false
     }
   ],
-  "selectedDiagram": "Budget",
+  "selectedDiagram": "Actuals",
   "defaultDiagram": "All tables"
 }
