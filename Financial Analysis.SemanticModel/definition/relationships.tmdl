@@ -1,0 +1,36 @@
+relationship AutoDetected_1dbfa608-d74c-4098-92c6-6684be3da55a
+	fromColumn: Fact_GeneralLedger.'Account Number'
+	toColumn: Dim_ChartOfAccounts.'Account Number'
+
+relationship dfbdd69a-e54e-bb70-5dd0-a876df21ebab
+	fromColumn: Fact_GeneralLedger.'Project ID'
+	toColumn: Dim_Projects.'Project ID'
+
+relationship AutoDetected_49bcfcfe-37c4-474f-a4e5-d573e76a4744
+	fromColumn: Fact_Budget.'Account Number'
+	toColumn: Dim_ChartOfAccounts.'Account Number'
+
+relationship 661bcaba-d04c-44e8-fad7-50c7eec231c9
+	fromColumn: Fact_GeneralLedger.Date
+	toColumn: Dim_Calendar.Date
+
+relationship 41948c87-bf58-33c9-cb95-e85d9f88cb9a
+	fromColumn: Fact_Budget.Date
+	toColumn: Dim_Calendar.Date
+
+relationship 0ffe9951-2e23-5fa8-fb5a-f81ded9f407a
+	fromColumn: Fact_GeneralLedger.Department
+	toColumn: Dim_Department.Department
+
+relationship 38f733fe-e51d-2e68-1f5c-eb1fb43b2cdf
+	fromColumn: Fact_Budget.Department
+	toColumn: Dim_Department.Department
+
+relationship ba9d0129-678c-d332-3a8c-4c0b32dcf36b
+	fromColumn: Fact_GeneralLedger.Location
+	toColumn: Dim_Location.Location
+
+relationship 9aa5146c-b98d-e7c3-768f-a21692eaf851
+	fromColumn: Fact_Budget.Location
+	toColumn: Dim_Location.Location
+

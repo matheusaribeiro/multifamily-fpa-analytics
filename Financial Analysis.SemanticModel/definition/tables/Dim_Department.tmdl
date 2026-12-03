@@ -1,0 +1,19 @@
+table Dim_Department
+	lineageTag: 040f1304-021d-4738-a5e1-11102ab1e1b7
+
+	column Department
+		lineageTag: b208d418-0d55-411c-a247-e841e4dfad7e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Fact_GeneralLedger[Department]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Department = calculated
+		mode: import
+		source =
+				
+				DISTINCT ( UNION ( DISTINCT ( Fact_GeneralLedger[Department] ), DISTINCT ( Fact_Budget[Department] ) ) )
+
+	annotation PBI_Id = 13446293935f42aba0d2a0265ef3c41d
+

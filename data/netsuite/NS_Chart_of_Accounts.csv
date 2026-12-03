@@ -1,0 +1,31 @@
+Account Number,Account Name,NetSuite Account Type,Financial Statement,Account Class,Report Line,Cash Flow Category,Sort Order,Normal Balance
+1000,Cash - Operating,Bank,Balance Sheet,Assets,Current Assets,Cash,10,Debit
+1100,Accounts Receivable,Accounts Receivable,Balance Sheet,Assets,Current Assets,Operating,20,Debit
+1150,Holdback Receivable,Other Current Asset,Balance Sheet,Assets,Current Assets,Operating,30,Debit
+1200,Prepaid Expenses,Other Current Asset,Balance Sheet,Assets,Current Assets,Operating,40,Debit
+1500,Equipment & Vehicles,Fixed Asset,Balance Sheet,Assets,Non-Current Assets,Investing,50,Debit
+1550,Accumulated Depreciation,Fixed Asset,Balance Sheet,Assets,Non-Current Assets,Operating (non-cash),60,Credit
+2000,Accounts Payable,Accounts Payable,Balance Sheet,Liabilities,Current Liabilities,Operating,70,Credit
+2150,Holdback Payable,Other Current Liability,Balance Sheet,Liabilities,Current Liabilities,Operating,80,Credit
+2300,Line of Credit,Other Current Liability,Balance Sheet,Liabilities,Current Liabilities,Financing,90,Credit
+2500,Term Loan,Long Term Liability,Balance Sheet,Liabilities,Non-Current Liabilities,Financing,100,Credit
+3000,Share Capital,Equity,Balance Sheet,Equity,Equity,Financing,110,Credit
+3100,Retained Earnings,Equity,Balance Sheet,Equity,Equity,n/a,120,Credit
+4000,Contract Revenue,Income,Income Statement,Revenue,Revenue,,200,Credit
+4100,Change Order Revenue,Income,Income Statement,Revenue,Revenue,,210,Credit
+5000,Subcontractor Costs,Cost of Goods Sold,Income Statement,Direct Costs,Direct Project Costs,,300,Debit
+5100,Direct Materials,Cost of Goods Sold,Income Statement,Direct Costs,Direct Project Costs,,310,Debit
+5200,Direct Labour,Cost of Goods Sold,Income Statement,Direct Costs,Direct Project Costs,,320,Debit
+5300,Equipment Rental,Cost of Goods Sold,Income Statement,Direct Costs,Direct Project Costs,,330,Debit
+5400,Permits & Fees,Cost of Goods Sold,Income Statement,Direct Costs,Direct Project Costs,,340,Debit
+5500,Site General Conditions,Cost of Goods Sold,Income Statement,Direct Costs,Direct Project Costs,,350,Debit
+6000,Salaries & Benefits,Expense,Income Statement,Operating Expenses,G&A Expenses,,400,Debit
+6100,Office Rent,Expense,Income Statement,Operating Expenses,G&A Expenses,,410,Debit
+6200,Software & IT,Expense,Income Statement,Operating Expenses,G&A Expenses,,420,Debit
+6300,Insurance,Expense,Income Statement,Operating Expenses,G&A Expenses,,430,Debit
+6400,Marketing & Business Development,Expense,Income Statement,Operating Expenses,G&A Expenses,,440,Debit
+6500,Professional Fees,Expense,Income Statement,Operating Expenses,G&A Expenses,,450,Debit
+6600,Vehicle Expenses,Expense,Income Statement,Operating Expenses,G&A Expenses,,460,Debit
+6700,Travel & Meals,Expense,Income Statement,Operating Expenses,G&A Expenses,,470,Debit
+6800,Depreciation Expense,Expense,Income Statement,Operating Expenses,Depreciation,,480,Debit
+7000,Interest Expense,Other Expense,Income Statement,Other Expenses,Interest Expense,,500,Debit

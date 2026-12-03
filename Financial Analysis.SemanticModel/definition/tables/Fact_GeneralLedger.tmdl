@@ -1,0 +1,182 @@
+table Fact_GeneralLedger
+	lineageTag: 1a005775-da11-47fb-a7ab-e781569dd3fa
+
+	column 'Internal ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dd467b3a-1a9c-478c-b498-9f53ebc470a8
+		summarizeBy: count
+		sourceColumn: Internal ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1980af42-2224-4421-ab6f-55e395ebb333
+		summarizeBy: count
+		sourceColumn: Line ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 198406cd-a1eb-463a-a554-0e39474202b5
+		summarizeBy: none
+		sourceColumn: Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 32868771-46a7-4e8c-9f60-7ebbef8452b2
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Posting Period'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: b87fbaef-2689-4f02-860c-b8b36ae07af3
+		summarizeBy: none
+		sourceColumn: Posting Period
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Document Number'
+		dataType: string
+		lineageTag: 2aa43972-0152-4fb1-bfbb-af5c773680aa
+		summarizeBy: none
+		sourceColumn: Document Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: a3e4057b-2bd7-4ef9-b286-4c54400495ab
+		summarizeBy: none
+		sourceColumn: Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5cd455d-bb9b-4e5f-aede-80ccfc77f54a
+		summarizeBy: none
+		sourceColumn: Account Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Memo
+		dataType: string
+		lineageTag: 8ba56061-513f-4cf6-8cb1-d2744426efca
+		summarizeBy: none
+		sourceColumn: Memo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		isHidden
+		lineageTag: 538d147a-59d5-47ff-bef1-810f813077d0
+		summarizeBy: none
+		sourceColumn: Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		isHidden
+		lineageTag: 3832690a-631f-47f2-8447-a8ec01eb77cd
+		summarizeBy: none
+		sourceColumn: Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project ID'
+		dataType: string
+		isHidden
+		lineageTag: b833d36d-8a7b-434c-8d48-3c207ee7b3fe
+		summarizeBy: none
+		sourceColumn: Project ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Debit
+		dataType: decimal
+		isHidden
+		lineageTag: fa3b8c33-49d8-4462-ba47-9a41f3747d52
+		summarizeBy: sum
+		sourceColumn: Debit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Credit
+		dataType: decimal
+		isHidden
+		lineageTag: 2a384d3e-848f-49c2-9639-a365d653190b
+		summarizeBy: sum
+		sourceColumn: Credit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_GeneralLedger = m
+		mode: import
+		source =
+				let
+				    Source = Table.Combine({NS_GL_2026, NS_GL_2024, NS_GL_2025}),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Credit", Currency.Type}, {"Debit", Currency.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Account Name"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

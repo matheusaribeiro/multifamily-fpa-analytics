@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Financial Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e8f2cd51-0806-465a-875d-4c27eae87b1d"
+  }
+}

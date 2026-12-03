@@ -1,0 +1,22 @@
+Property ID,Property Name,Street Address,City,Province,Region,Units,Storeys,Year Built,Client ID,Property Type
+PRP-001,Liberty Commons,48 Atlantic Row,Toronto,ON,GTA,212,14,1974,CL-01,Existing
+PRP-002,Harbourview Towers,1200 Lakeview Crescent,Mississauga,ON,GTA,318,22,1981,CL-02,Existing
+PRP-003,Cedarbrook Place,75 Cedarbrook Drive,Toronto,ON,GTA,164,12,1969,CL-06,Existing
+PRP-004,Kingsway Manor,2210 Kingsway Avenue,Toronto,ON,GTA,236,16,1972,CL-01,Existing
+PRP-005,Parkside Gardens,15 Parkside Lane,Brampton,ON,GTA,190,10,1986,CL-02,Existing
+PRP-006,Unionville Court,88 Heritage Road,Markham,ON,GTA,142,9,1990,CL-01,Existing
+PRP-007,Weston Heights,400 Weston Hill Road,Toronto,ON,GTA,128,11,1965,CL-06,Existing
+PRP-008,Maple Ridge Apartments,36 Maple Ridge Way,Vaughan,ON,GTA,204,15,1988,CL-01,Existing
+PRP-009,Riverdale Lofts,910 River Street,Toronto,ON,GTA,96,8,1979,CL-02,Existing
+PRP-010,Thames Valley Terrace,520 Thames Valley Pkwy,London,ON,Southwestern Ontario,176,12,1977,CL-03,Existing
+PRP-011,Forest City Commons,71 Oxford Street West,London,ON,Southwestern Ontario,120,8,1983,CL-03,Existing
+PRP-012,Grand River Place,300 Grand River Blvd,Kitchener,ON,Southwestern Ontario,158,13,1985,CL-04,Existing
+PRP-013,Victoria Park Residences,44 Victoria Park Road,Kitchener,ON,Southwestern Ontario,134,10,1976,CL-04,Existing
+PRP-014,Speedvale Gardens,620 Speedvale Avenue,Guelph,ON,Southwestern Ontario,98,6,1982,CL-03,Existing
+PRP-015,Rideau Gate Apartments,150 Rideau Gate Road,Ottawa,ON,Eastern Ontario,188,14,1978,CL-05,Existing
+PRP-016,Glebe Park Towers,305 Glebe Park Avenue,Ottawa,ON,Eastern Ontario,226,18,1971,CL-05,Existing
+PRP-017,Kanata Lakes Residences,25 Lakes Edge Drive,Ottawa,ON,Eastern Ontario,112,7,1996,CL-06,Existing
+PRP-018,Bytown Commons,480 Bytown Street,Ottawa,ON,Eastern Ontario,146,11,1984,CL-05,Existing
+PRP-019,The Junction Residences,2900 Dundas Junction Road,Toronto,ON,GTA,148,8,,CL-01,Under Construction / New Build
+PRP-020,Riverbend Flats,75 Riverbend Drive,Kitchener,ON,Southwestern Ontario,112,6,,CL-04,Under Construction / New Build
+PRP-021,Lansdowne Terrace,12 Lansdowne Way,Ottawa,ON,Eastern Ontario,96,6,,CL-05,Under Construction / New Build

@@ -1,0 +1,223 @@
+table Dim_Projects
+	lineageTag: f1b13bf6-574a-4f3b-b079-ae87f4cd964b
+
+	column 'Project ID'
+		dataType: string
+		lineageTag: 95339401-7a34-4dc2-bd56-41b50abaa185
+		summarizeBy: none
+		sourceColumn: Project ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 351fddbe-dcda-428b-bfec-79609b8e9eae
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Property ID'
+		dataType: string
+		lineageTag: a8ea6802-f27c-489c-b9f0-a8884ae3c0de
+		summarizeBy: none
+		sourceColumn: Property ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client ID'
+		dataType: string
+		lineageTag: b05ec396-390d-47c8-addd-8096836ea1ec
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Line'
+		dataType: string
+		lineageTag: 0da294d3-ffb2-4059-8c64-6f58a32722f4
+		summarizeBy: none
+		sourceColumn: Business Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 9bbfa1d5-8ba7-48fd-9c5f-3849441c64f8
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager'
+		dataType: string
+		lineageTag: e1e86163-1b57-47f3-ab55-732fbca03e51
+		summarizeBy: none
+		sourceColumn: Project Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a922739a-4e93-4063-bfed-e2782bae8291
+		summarizeBy: none
+		sourceColumn: Contract Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Original Contract Value'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4417420a-4042-4b13-b5b9-48a77c8f2537
+		summarizeBy: none
+		sourceColumn: Original Contract Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Original Cost Budget'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 6d60e02f-ced6-4826-981a-80c7950751f4
+		summarizeBy: none
+		sourceColumn: Original Cost Budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Target Margin %'
+		dataType: double
+		lineageTag: fba1adfb-d8f4-4178-b741-5057084dbdbb
+		summarizeBy: none
+		sourceColumn: Target Margin %
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Baseline Start'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb04fdec-54ca-4b67-a367-acdf0178a040
+		summarizeBy: none
+		sourceColumn: Baseline Start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Baseline Finish'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d821dc10-2d74-4693-b3dc-bd875cebb26f
+		summarizeBy: none
+		sourceColumn: Baseline Finish
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Actual Start'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 70fb4329-2f59-4d74-b5ff-e096af3356a0
+		summarizeBy: none
+		sourceColumn: Actual Start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Actual Finish'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3b1d23e-f4ea-40a4-b865-c5f760f9deb0
+		summarizeBy: none
+		sourceColumn: Actual Finish
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 32319933-45f4-46b0-a58b-cbee70e56323
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: double
+		lineageTag: 9ef7007b-d58a-40ab-a198-cd32280b68d6
+		summarizeBy: none
+		sourceColumn: Percent Complete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Property Name'
+		dataType: string
+		lineageTag: 5b6eca78-478a-4cba-95b5-425e6bb521b4
+		summarizeBy: none
+		sourceColumn: Property Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 6ca740fa-3264-4f88-8412-022f59fc1924
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f107f17-54c6-4389-a85e-bf02ceac274f
+		summarizeBy: none
+		sourceColumn: Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client Name'
+		dataType: string
+		lineageTag: c0601918-8b71-437a-a65c-bc90cb7714fb
+		summarizeBy: none
+		sourceColumn: Client Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client Type'
+		dataType: string
+		lineageTag: c50f8a98-d9ff-4ed0-93a8-b439c46c095c
+		summarizeBy: none
+		sourceColumn: Client Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Projects = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\GitHub\multifamily-fpa-analytics\data\projecthub\PH_Projects.csv"),[Delimiter=",", Columns=17, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Baseline Start", type date}, {"Baseline Finish", type date}, {"Actual Start", type date}, {"Actual Finish", type date}, {"Contract Date", type date}, {"Percent Complete", type number}, {"Target Margin %", type number}, {"Original Cost Budget", Currency.Type}, {"Original Contract Value", Currency.Type}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"Property ID"}, Dim_Properties, {"Property ID"}, "Dim_Properties", JoinKind.LeftOuter),
+				    #"Expanded Dim_Properties" = Table.ExpandTableColumn(#"Merged Queries", "Dim_Properties", {"Property Name", "City", "Units"}, {"Property Name", "City", "Units"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded Dim_Properties", {"Client ID"}, Dim_Clients, {"Client ID"}, "Dim_Clients", JoinKind.LeftOuter),
+				    #"Expanded Dim_Clients" = Table.ExpandTableColumn(#"Merged Queries1", "Dim_Clients", {"Client Name", "Client Type"}, {"Client Name", "Client Type"})
+				in
+				    #"Expanded Dim_Clients"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

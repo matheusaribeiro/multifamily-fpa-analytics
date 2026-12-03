@@ -1,0 +1,112 @@
+table Dim_ChartOfAccounts
+	lineageTag: 7080a87e-46ac-471c-9b81-45d99a1bc8c1
+
+	column 'Account Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 407e512f-925b-43db-9237-1844e7f7a5ad
+		summarizeBy: none
+		sourceColumn: Account Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Name'
+		dataType: string
+		lineageTag: e3eb8e7d-96e4-4840-a28f-64e751c5173d
+		summarizeBy: none
+		sourceColumn: Account Name
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NetSuite Account Type'
+		dataType: string
+		lineageTag: 3fcb8620-2f83-4e78-8ef2-86ce690a1e41
+		summarizeBy: none
+		sourceColumn: NetSuite Account Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Statement'
+		dataType: string
+		lineageTag: d986e2fe-f776-4d40-802b-0ec3a4167c5e
+		summarizeBy: none
+		sourceColumn: Financial Statement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Class'
+		dataType: string
+		lineageTag: 981934e3-702d-498a-9d9f-027bd7e5e371
+		summarizeBy: none
+		sourceColumn: Account Class
+		sortByColumn: 'Class Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Report Line'
+		dataType: string
+		lineageTag: d84fef8f-1ac7-4583-9401-a6bf7c46bbbb
+		summarizeBy: none
+		sourceColumn: Report Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cash Flow Category'
+		dataType: string
+		lineageTag: ba614dea-aa58-4290-a902-eea697b9f661
+		summarizeBy: none
+		sourceColumn: Cash Flow Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 866e05dd-b14f-4254-ae57-d6d5f7369d9a
+		summarizeBy: sum
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Normal Balance'
+		dataType: string
+		lineageTag: 53b53b8d-0f69-466c-932d-ee558149a613
+		summarizeBy: none
+		sourceColumn: Normal Balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sign
+		dataType: int64
+		formatString: 0
+		lineageTag: 32a1fc20-fd20-47a6-bad5-a9a6729f1380
+		summarizeBy: sum
+		sourceColumn: Sign
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Class Sort' = SWITCH ( TRUE (), Dim_ChartOfAccounts[Sort Order] < 70, 1, Dim_ChartOfAccounts[Sort Order] < 110, 2, Dim_ChartOfAccounts[Sort Order] < 200, 3, Dim_ChartOfAccounts[Sort Order] < 300, 4, Dim_ChartOfAccounts[Sort Order] < 400, 5, Dim_ChartOfAccounts[Sort Order] < 500, 6, 7 )
+		isHidden
+		formatString: 0
+		lineageTag: f9d84b6f-bc3d-4a77-8929-a957f7c77f42
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+	partition Dim_ChartOfAccounts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\GitHub\multifamily-fpa-analytics\data\netsuite\NS_Chart_of_Accounts.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Account Number", Int64.Type}, {"Account Name", type text}, {"NetSuite Account Type", type text}, {"Financial Statement", type text}, {"Account Class", type text}, {"Report Line", type text}, {"Cash Flow Category", type text}, {"Sort Order", Int64.Type}, {"Normal Balance", type text}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type", "Sign", each if [Normal Balance] = "Credit" then -1 else 1),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Sign", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

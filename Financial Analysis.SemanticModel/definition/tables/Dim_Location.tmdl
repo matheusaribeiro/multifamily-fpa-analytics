@@ -1,0 +1,19 @@
+table Dim_Location
+	lineageTag: 8d03399f-eb96-4758-85d1-e040cb5b590a
+
+	column Location
+		lineageTag: 13cd5241-7bcf-49a5-aab7-3634019ff8f6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Fact_GeneralLedger[Location]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Location = calculated
+		mode: import
+		source =
+				
+				DISTINCT ( UNION ( DISTINCT ( Fact_GeneralLedger[Location] ), DISTINCT ( Fact_Budget[Location] ) ) )
+
+	annotation PBI_Id = 30475e0af8be416a87de04df2f2f62e4
+

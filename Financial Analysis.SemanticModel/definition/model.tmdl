@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["NS_GL_2024","NS_GL_2025","NS_GL_2026","Fact_GeneralLedger","Dim_ChartOfAccounts","Dim_Projects","Dim_Properties","Dim_Clients","Fact_Budget","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_GeneralLedger
+ref table Dim_ChartOfAccounts
+ref table Dim_Projects
+ref table Fact_Budget
+ref table Dim_Calendar
+ref table Dim_Department
+ref table Dim_Location
+ref table _Measures
+
+ref cultureInfo en-US
+

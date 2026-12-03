@@ -1,0 +1,65 @@
+expression NS_GL_2024 =
+		let
+		    Source = Csv.Document(File.Contents("C:\GitHub\multifamily-fpa-analytics\data\netsuite\gl\NS_GL_2024.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Internal ID", Int64.Type}, {"Line ID", Int64.Type}, {"Type", type text}, {"Date", type date}, {"Posting Period", type date}, {"Document Number", type text}, {"Name", type text}, {"Account Number", Int64.Type}, {"Account Name", type text}, {"Memo", type text}, {"Department", type text}, {"Location", type text}, {"Project ID", type text}, {"Debit", type number}, {"Credit", type number}})
+		in
+		    #"Changed Type"
+	lineageTag: f427a341-d960-4c6c-bcf3-09160ca89068
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression NS_GL_2025 =
+		let
+		    Source = Csv.Document(File.Contents("C:\GitHub\multifamily-fpa-analytics\data\netsuite\gl\NS_GL_2025.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Internal ID", Int64.Type}, {"Line ID", Int64.Type}, {"Type", type text}, {"Date", type date}, {"Posting Period", type date}, {"Document Number", type text}, {"Name", type text}, {"Account Number", Int64.Type}, {"Account Name", type text}, {"Memo", type text}, {"Department", type text}, {"Location", type text}, {"Project ID", type text}, {"Debit", type number}, {"Credit", type number}})
+		in
+		    #"Changed Type"
+	lineageTag: aedd71c8-b40b-4c85-a6f2-b5798f83d9a3
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression NS_GL_2026 =
+		let
+		    Source = Csv.Document(File.Contents("C:\GitHub\multifamily-fpa-analytics\data\netsuite\gl\NS_GL_2026.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Internal ID", Int64.Type}, {"Line ID", Int64.Type}, {"Type", type text}, {"Date", type date}, {"Posting Period", type date}, {"Document Number", type text}, {"Name", type text}, {"Account Number", Int64.Type}, {"Account Name", type text}, {"Memo", type text}, {"Department", type text}, {"Location", type text}, {"Project ID", type text}, {"Debit", type number}, {"Credit", type number}})
+		in
+		    #"Changed Type"
+	lineageTag: 3b229fd3-a4b2-4456-97ea-e13b303b96f5
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Dim_Properties =
+		let
+		    Source = Csv.Document(File.Contents("C:\GitHub\multifamily-fpa-analytics\data\property\Properties.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Property ID", type text}, {"Property Name", type text}, {"Street Address", type text}, {"City", type text}, {"Province", type text}, {"Region", type text}, {"Units", Int64.Type}, {"Storeys", Int64.Type}, {"Year Built", Int64.Type}, {"Client ID", type text}, {"Property Type", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: ea68ce45-d7d1-4fef-9237-ff0a34510372
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Dim_Clients =
+		let
+		    Source = Csv.Document(File.Contents("C:\GitHub\multifamily-fpa-analytics\data\property\Clients.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Client ID", type text}, {"Client Name", type text}, {"Client Type", type text}, {"Head Office City", type text}, {"Payment Terms (days)", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 3c79132e-dcad-472b-9ad3-9989232e1e4e
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

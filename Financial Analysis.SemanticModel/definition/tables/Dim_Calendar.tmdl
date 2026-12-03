@@ -1,0 +1,97 @@
+table Dim_Calendar
+	lineageTag: 6098e0a2-9e8f-451d-b0dc-30231179d1a7
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: f33004b7-9d19-49c1-ab0d-214b8bd0be70
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 9b6b0e16-6ab6-421e-818e-cec6b5c29ea1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: bd7c2a6a-d54f-4217-9334-3bfab8ff4193
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 31f1e08a-6bef-48d2-bf5c-3842e92a4ee6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 33829889-af4c-4b80-a104-2565fb709d04
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		lineageTag: 92912d2b-0778-4539-8c38-a1346d4e3ff6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+		sortByColumn: 'Year Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Number'
+		formatString: 0
+		lineageTag: c247be87-a927-42e7-91f0-c6fca43f1e78
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Closed Month'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a97bae82-1204-4b95-8058-4bfc5eb9a075
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Closed Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Calendar = calculated
+		mode: import
+		source =
+				
+				VAR StartDate = DATE ( YEAR ( MIN ( Fact_GeneralLedger[Date] ) ), 1, 1 )
+				VAR EndDate   = DATE ( YEAR ( MAX ( Fact_Budget[Date] ) ), 12, 31 )
+				VAR LastClosedDate = EOMONTH ( MAX ( Fact_GeneralLedger[Date] ), 0 )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( StartDate, EndDate ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMM", "en-US" ),
+				    "Month Year", FORMAT ( [Date], "MMM YYYY", "en-US" ),
+				    "Year Month Number", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Is Closed Month", [Date] <= LastClosedDate
+				)
+
+	annotation PBI_Id = 89e7bbdef0a34c5fbbeaa74512b961ed
+

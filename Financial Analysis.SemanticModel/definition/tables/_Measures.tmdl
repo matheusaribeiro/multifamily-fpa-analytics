@@ -1,0 +1,340 @@
+table _Measures
+	lineageTag: 3eb72ac4-7205-4e72-abb2-12218033863f
+
+	measure 'GL Amount' =
+			
+			SUM ( Fact_GeneralLedger[Debit] ) - SUM ( Fact_GeneralLedger[Credit] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		isHidden
+		displayFolder: Base
+		lineageTag: eba146c0-9ca6-44db-a1e0-1a19dc6e5de8
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Budget =
+			
+			SUM ( Fact_Budget[Amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+		lineageTag: 3eaf1ba2-f7b8-4a94-8b63-6105ce5539c9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Variance =
+			
+			[Actual] - [Budget]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+		lineageTag: 9de84875-0c8d-456e-95a9-ec2df7cb7d6c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Actual =
+			
+			SUMX (
+			    Fact_GeneralLedger,
+			    ( Fact_GeneralLedger[Debit] - Fact_GeneralLedger[Credit] )
+			        * RELATED ( Dim_ChartOfAccounts[Sign] )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+		lineageTag: 64bf5c06-99f8-4c15-a8e2-2508da4ca750
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Variance %' =
+			
+			DIVIDE ( [Variance], [Budget],0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Base
+		lineageTag: 73b59bdc-acfb-40b8-b063-e4728864f530
+
+	measure Revenue = CALCULATE ( [Actual], Dim_ChartOfAccounts[Account Class] = "Revenue" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Actual
+		lineageTag: 08ac1328-fed4-4d81-a686-0602a0fbbc30
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Direct Costs' = CALCULATE ( [Actual], Dim_ChartOfAccounts[Account Class] = "Direct Costs" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Actual
+		lineageTag: b4c571f2-e20f-420b-97df-c13780bbdb15
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' = [Revenue] - [Direct Costs]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Actual
+		lineageTag: 31f4dfb2-6efb-4b82-bd34-db5148ecbe53
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: P&L Actual
+		lineageTag: 20e9fae0-1a06-415e-9062-30b6ebe3c036
+
+	measure 'Operating Expenses' = CALCULATE ( [Actual], Dim_ChartOfAccounts[Account Class] = "Operating Expenses" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Actual
+		lineageTag: 253a8d65-3981-414b-a392-4d1b9313e134
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Interest Expense' = CALCULATE ( [Actual], Dim_ChartOfAccounts[Account Class] = "Other Expenses" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Actual
+		lineageTag: 85a73aa5-0c0b-45be-9244-c01add34823f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Income' = [Gross Profit] - [Operating Expenses] - [Interest Expense]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Actual
+		lineageTag: 80f1ac70-2cf7-463d-b6a7-9774052be73b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue Budget' = CALCULATE ( [Budget], Dim_ChartOfAccounts[Account Class] = "Revenue" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Budget
+		lineageTag: c36c41a7-9ce2-45d1-9ca8-dec840ea13b1
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Direct Costs Budget' = CALCULATE ( [Budget], Dim_ChartOfAccounts[Account Class] = "Direct Costs" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Budget
+		lineageTag: 9690ffd3-8e4f-486e-b8b1-589cc21f624f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit Budget' = [Revenue Budget] - [Direct Costs Budget]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Budget
+		lineageTag: bc0a1b37-432b-432e-99d3-6199b33dd626
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Operating Expenses Budget' = CALCULATE ( [Budget], Dim_ChartOfAccounts[Account Class] = "Operating Expenses" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Budget
+		lineageTag: 228c392d-8ad3-4160-9fe8-d53f9eb69ed7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Interest Expense Budget' = CALCULATE ( [Budget], Dim_ChartOfAccounts[Account Class] = "Other Expenses" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Budget
+		lineageTag: 8be2be66-23c7-4871-b5ec-0092741416cf
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Income Budget' = [Gross Profit Budget] - [Operating Expenses Budget] - [Interest Expense Budget]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Budget
+		lineageTag: d3c968d3-c1fb-499d-92b7-15e088e78957
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Variance Fav/(Unfav)' =
+			
+			CALCULATE (
+			    SUMX (
+			        VALUES ( Dim_ChartOfAccounts[Sign] ),
+			        - Dim_ChartOfAccounts[Sign] * ( [Actual] - [Budget] )
+			    ),
+			    Dim_ChartOfAccounts[Financial Statement] = "Income Statement"
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+		lineageTag: ae443690-a38c-4fc8-9690-0308ebeb2368
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue vs Budget %' = DIVIDE ( [Revenue] - [Revenue Budget], [Revenue Budget] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPI's
+		lineageTag: 34b33f32-6bc7-45de-a05b-9b015e2f8af9
+
+	measure 'Gross Margin % Budget' = DIVIDE ( [Gross Profit Budget], [Revenue Budget] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPI's
+		lineageTag: de68861b-2407-4d51-b707-1a53a087e764
+
+	measure 'Net Income vs Budget' = [Net Income] - [Net Income Budget]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: KPI's
+		lineageTag: 5d187b87-796d-493e-a9a8-0e596c6ffdcf
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Margin %' = DIVIDE ( [Net Income], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPI's
+		lineageTag: 0fa41bfa-c7fe-405c-a408-9e377eff29d4
+
+	measure 'NI vs Budget Color' = IF ( [Net Income vs Budget] < 0, "#C00000", "#2E7D32" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: c1c862c1-172a-4cbd-b32d-d92c13188ddc
+
+		changedProperty = IsHidden
+
+	measure 'P&L Actual' =
+			
+			CALCULATE ( SUM ( Fact_GeneralLedger[Credit] ) - SUM ( Fact_GeneralLedger[Debit] ), Dim_ChartOfAccounts[Financial Statement] = "Income Statement" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Statement
+		lineageTag: 8ba4bae8-f348-4f1a-a6e9-c18540609d9d
+
+	measure 'P&L Budget' =
+			
+			CALCULATE ( SUMX ( VALUES ( Dim_ChartOfAccounts[Sign] ), - Dim_ChartOfAccounts[Sign] * [Budget] ), Dim_ChartOfAccounts[Financial Statement] = "Income Statement" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Statement
+		lineageTag: c69c7020-9817-487a-9943-49c314ee4bb4
+
+	measure 'P&L Variance' =
+			
+			[P&L Actual] - [P&L Budget]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Statement
+		lineageTag: 114fb74b-4c70-409e-89f6-79ea6f5c3043
+
+	measure 'P&L Variance %' =
+			
+			DIVIDE ( [P&L Variance], ABS ( [P&L Budget] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: P&L Statement
+		lineageTag: 9742703d-328c-4767-90bf-a09be5c891c9
+
+	measure 'P&L Variance Color' =
+			
+			IF ( [P&L Variance] < 0, "#C00000", IF ( [P&L Variance] > 0, "#2E7D32", "#605E5C" ) )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: e49a3b73-3ea7-4c5f-94cb-d0b8c86e34d0
+
+		changedProperty = IsHidden
+
+	measure 'Commentary Title' =
+			
+			VAR d1 = MIN ( Dim_Calendar[Date] )
+			VAR d2 = MAX ( Dim_Calendar[Date] )
+			RETURN
+			    "Variance Commentary · "
+			        & IF ( YEAR ( d1 ) = YEAR ( d2 ), FORMAT ( d1, "MMM", "en-US" ), FORMAT ( d1, "MMM YYYY", "en-US" ) )
+			        & "–" & FORMAT ( d2, "MMM YYYY", "en-US" )
+		isHidden
+		displayFolder: Commentary
+		lineageTag: 67031aab-28e8-43a0-8733-d730e3a62191
+
+		changedProperty = IsHidden
+
+	measure 'Commentary Text' =
+			
+			VAR NI = [Net Income]
+			VAR NIB = [Net Income Budget]
+			VAR NIV = NI - NIB
+			VAR Rev = [Revenue]
+			VAR RevB = [Revenue Budget]
+			VAR RevV = Rev - RevB
+			VAR GM = [Gross Margin %]
+			VAR GMB = [Gross Margin % Budget]
+			VAR GPV = [Gross Profit] - [Gross Profit Budget]
+			VAR VolumeEffect = RevV * GMB
+			VAR MarginEffect = Rev * ( GM - GMB )
+			VAR OpexB = [Operating Expenses Budget]
+			VAR OpexV = [Operating Expenses] - OpexB
+			VAR LineTable = ADDCOLUMNS ( VALUES ( Dim_Department[Department] ), "@Var", [P&L Variance] )
+			VAR Worst = TOPN ( 1, LineTable, [@Var], ASC )
+			VAR WorstName = MAXX ( Worst, Dim_Department[Department] )
+			VAR WorstVar = MAXX ( Worst, [@Var] )
+			VAR NL = UNICHAR ( 10 )
+			VAR L1 = "•  Net income of " & FORMAT ( NI / 1e6, "$#,0.0;($#,0.0)" ) & "M is " & FORMAT ( ABS ( NIV ) / 1e6, "$#,0.0" ) & "M (" & FORMAT ( ABS ( DIVIDE ( NIV, NIB ) ), "0%" ) & ") " & IF ( NIV < 0, "below", "above" ) & " budget."
+			VAR L2 = "•  Revenue is " & FORMAT ( ABS ( RevV ) / 1e6, "$#,0.0" ) & "M (" & FORMAT ( ABS ( DIVIDE ( RevV, RevB ) ), "0.0%" ) & ") " & IF ( RevV < 0, "below", "above" ) & " budget."
+			VAR L3 = IF ( COUNTROWS ( LineTable ) > 1, NL & "•  The largest profit driver is " & WorstName & ", " & FORMAT ( ABS ( WorstVar ) / 1e6, "$#,0.0" ) & "M " & IF ( WorstVar < 0, "below", "above" ) & " budget." )
+			VAR L4 = "•  Gross margin was " & FORMAT ( GM, "0.0%" ) & " vs " & FORMAT ( GMB, "0.0%" ) & " budgeted."
+			VAR L5 = "•  Of the " & FORMAT ( ABS ( GPV ) / 1e6, "$#,0.0" ) & "M gross profit " & IF ( GPV < 0, "shortfall", "beat" ) & ", " & FORMAT ( VolumeEffect / 1e6, "$#,0.0;($#,0.0)" ) & "M comes from volume (revenue at budgeted margin) and " & FORMAT ( MarginEffect / 1e6, "$#,0.0;($#,0.0)" ) & "M from margin (profitability of the work delivered)."
+			VAR L6 = "•  Operating expenses are " & FORMAT ( ABS ( OpexV ) / 1e6, "$#,0.00" ) & "M (" & FORMAT ( ABS ( DIVIDE ( OpexV, OpexB ) ), "0.0%" ) & ") " & IF ( OpexV > 0, "over", "under" ) & " budget."
+			RETURN
+			    L1 & NL & L2 & L3 & NL & L4 & NL & L5 & NL & L6
+		displayFolder: Commentary
+		lineageTag: e54bc1c2-a7d7-46d4-b3cd-ea87929fe6d4
+
+	measure 'Contract Value' =
+			
+			SUM ( Dim_Projects[Original Contract Value] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Projects
+		lineageTag: 05601152-4927-4cbb-9322-cfa1c175bbe2
+
+	measure 'Target GM %' =
+			
+			DIVIDE ( SUMX ( Dim_Projects, Dim_Projects[Original Contract Value] * Dim_Projects[Target Margin %] / 100 ), SUM ( Dim_Projects[Original Contract Value] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Projects
+		lineageTag: 116806db-71e3-41a2-a5ee-937b22b51011
+
+	measure 'Margin Gap vs Target' =
+			
+			IF ( NOT ISBLANK ( [Revenue] ), [Gross Margin %] - [Target GM %] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Projects
+		lineageTag: cde53a89-2a19-47b8-8b43-e9bd1425d627
+
+	measure 'Margin Gap $' =
+			
+			SUMX ( VALUES ( Dim_Projects[Project ID] ), [Gross Profit] - [Revenue] * [Target GM %] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Projects
+		lineageTag: 82fa477d-350f-49b0-9e5b-83cf22ca5cd3
+
+	measure 'Active Projects' =
+			
+			CALCULATE ( DISTINCTCOUNT ( Dim_Projects[Project ID] ), Dim_Projects[Status] = "In Progress" )
+		formatString: 0
+		displayFolder: Projects
+		lineageTag: ba8e7406-5f15-4c79-a27b-55151a692c28
+
+	measure 'Projects Below Target' =
+			
+			COUNTROWS ( FILTER ( VALUES ( Dim_Projects[Project ID] ), NOT ISBLANK ( [Revenue] ) && [Margin Gap vs Target] < -0.01 ) )
+		formatString: 0
+		displayFolder: Projects
+		lineageTag: 38188002-ff11-4c1a-968e-cd681603db13
+
+	measure 'Margin Gap Color' =
+			
+			VAR g = [Margin Gap vs Target] RETURN IF ( g < -0.01, "#C00000", IF ( g >= 0, "#2E7D32", "#A6A6A6" ) )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: 8730987d-c57d-4284-907f-59d678b2f723
+
+		changedProperty = IsHidden
+
+	measure 'Margin Gap Color $' =
+			
+			IF ( [Margin Gap $] < 0, "#C00000", "#2E7D32" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: f5de604d-bbbd-4393-9dbb-357cf7897203
+
+		changedProperty = IsHidden
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

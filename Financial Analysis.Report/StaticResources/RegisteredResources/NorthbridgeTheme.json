@@ -1,0 +1,79 @@
+{
+  "name": "Northbridge",
+  "dataColors": [
+    "#1F3864",
+    "#A6A6A6",
+    "#C55A11",
+    "#2E7D32",
+    "#C00000",
+    "#5B9BD5",
+    "#7F7F7F",
+    "#FFC000"
+  ],
+  "good": "#2E7D32",
+  "bad": "#C00000",
+  "neutral": "#A6A6A6",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "categoryAxis": [
+          {
+            "fontSize": 12
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 12
+          }
+        ],
+        "legend": [
+          {
+            "fontSize": 12
+          }
+        ],
+        "labels": [
+          {
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "label": [
+          {
+            "$id": "default",
+            "fontSize": 14
+          }
+        ],
+        "referenceLabelTitle": [
+          {
+            "$id": "default",
+            "titleFontSize": 13
+          }
+        ],
+        "referenceLabelValue": [
+          {
+            "$id": "default",
+            "valueFontSize": 13
+          }
+        ],
+        "referenceLabelDetail": [
+          {
+            "$id": "default",
+            "detailFontSize": 13
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "textSize": 12
+          }
+        ]
+      }
+    }
+  }
+}

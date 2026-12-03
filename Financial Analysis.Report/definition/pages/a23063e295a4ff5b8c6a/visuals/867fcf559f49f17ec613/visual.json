@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "867fcf559f49f17ec613",
+  "position": {
+    "x": 968,
+    "y": 120,
+    "z": 7000,
+    "height": 170,
+    "width": 452,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projects Below Target"
+                }
+              },
+              "queryRef": "_Measures.Projects Below Target",
+              "nativeQueryRef": "Projects Below Target"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

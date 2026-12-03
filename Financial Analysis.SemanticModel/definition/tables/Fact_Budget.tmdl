@@ -1,0 +1,87 @@
+table Fact_Budget
+	isHidden
+	lineageTag: e3e804b7-54db-4e93-9515-72538ecaeb20
+
+	column 'Account Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2fa512cf-d24c-470b-9879-ad370ee97dc6
+		summarizeBy: none
+		sourceColumn: Account Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		isHidden
+		lineageTag: 59a80063-81a5-43e3-b679-d2a3cc9aca27
+		summarizeBy: none
+		sourceColumn: Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		isHidden
+		lineageTag: e3439533-c05c-4569-ae9e-719c3480a106
+		summarizeBy: none
+		sourceColumn: Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: de4ecfc0-2634-495a-acc8-019c69fb5373
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: e1c3abcd-57ea-4cfe-82b9-5c31ddb3b79a
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Fact_Budget = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\GitHub\multifamily-fpa-analytics\data\netsuite\planning\NS_Budget_FY2024-FY2026.xlsx"), null, true),
+				    Budget_Sheet = Source{[Item="Budget",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Budget_Sheet, [PromoteAllScalars=true]),
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Promoted Headers", {"Fiscal Year", "Account Number", "Account Name", "Department", "Location"}, "Month", "Amount"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Unpivoted Other Columns",{{"Amount", Currency.Type}, {"Fiscal Year", Int64.Type}, {"Account Number", Int64.Type}, {"Account Name", type text}, {"Department", type text}, {"Location", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Date", each Date.FromText("1 " & [Month] & " " & Text.From([Fiscal Year]), [Culture = "en-US"])),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Date", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"Fiscal Year", "Account Name", "Month"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
